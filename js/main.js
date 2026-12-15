@@ -215,7 +215,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const colors = parsePalette(paletteEl.value);
     palettePreview.innerHTML = '';
     colors.forEach((color, index) => {
-      const swatch = document.createElement('div');
+      const swatch = document.createElement('button');
+      swatch.type = 'button';
+      swatch.setAttribute('aria-haspopup', 'dialog');
       swatch.className = 'palette-swatch';
       swatch.style.backgroundColor = color;
       swatch.setAttribute('data-color', color);
@@ -286,15 +288,25 @@ document.addEventListener('DOMContentLoaded', () => {
     updateColorPickerUI(currentColor);
 
     // Show modal
+    setBackgroundInert(true);
     modal.style.display = 'flex';
     const hexInput = document.getElementById('colorHexInput');
     if(hexInput) hexInput.focus();
   }
 
   // Close color picker modal
+  function setBackgroundInert(inert){
+    document.querySelectorAll('body > header, body > main, body > footer').forEach(el => {
+      el.inert = inert;
+    });
+  }
+
   function closeColorPicker(){
     const modal = document.getElementById('colorPickerModal');
     modal.style.display = 'none';
+    setBackgroundInert(false);
+    // 色のプレビューでボタンが作り直されるため、同じ位置のボタンを探し直す。
+    palettePreview.children[colorPickerState.currentIndex]?.focus();
   }
 
   // Confirm color change
@@ -332,14 +344,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Close on backdrop click
     modal.addEventListener('click', (e) => {
-      if(e.target === modal){
+      if(e.target === modal || e.target.classList.contains('modal-backdrop')){
         cancelColorChange();
       }
     });
 
     // Escape キーで閉じる
     modal.addEventListener('keydown', (e) => {
+      if(e.isComposing || e.keyCode === 229) return;
       if(e.key === 'Escape'){ cancelColorChange(); }
+      if(e.key === 'Tab' && e.target === (e.shiftKey ? closeBtn : confirmBtn)){
+        e.preventDefault();
+        (e.shiftKey ? confirmBtn : closeBtn).focus();
+      }
     });
 
     // RGB sliders
