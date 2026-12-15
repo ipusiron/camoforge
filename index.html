@@ -336,32 +336,32 @@
   <!-- Color Picker Modal -->
   <div id="colorPickerModal" class="modal" style="display: none;">
     <div class="modal-backdrop"></div>
-    <div class="modal-content">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="colorPickerTitle">
       <div class="modal-header">
-        <h3 data-i18n="modal.title">カラー編集</h3>
-        <button class="modal-close" id="colorPickerClose">×</button>
+        <h3 id="colorPickerTitle" data-i18n="modal.title">カラー編集</h3>
+        <button class="modal-close" id="colorPickerClose" aria-label="キャンセル" data-i18n-attr="aria-label:modal.cancel">×</button>
       </div>
       <div class="modal-body">
         <div class="color-preview-section">
           <div class="color-preview-box" id="colorPreviewBox"></div>
           <div class="color-hex-input">
-            <label>HEX</label>
+            <label for="colorHexInput">HEX</label>
             <input type="text" id="colorHexInput" class="input" maxlength="7" placeholder="#000000">
           </div>
         </div>
         <div class="color-sliders">
           <div class="color-slider-group">
-            <label>Red (R)</label>
+            <label for="colorRedSlider">Red (R)</label>
             <input type="range" id="colorRedSlider" class="input range" min="0" max="255" value="0">
             <span class="range-value" id="colorRedValue">0</span>
           </div>
           <div class="color-slider-group">
-            <label>Green (G)</label>
+            <label for="colorGreenSlider">Green (G)</label>
             <input type="range" id="colorGreenSlider" class="input range" min="0" max="255" value="0">
             <span class="range-value" id="colorGreenValue">0</span>
           </div>
           <div class="color-slider-group">
-            <label>Blue (B)</label>
+            <label for="colorBlueSlider">Blue (B)</label>
             <input type="range" id="colorBlueSlider" class="input range" min="0" max="255" value="0">
             <span class="range-value" id="colorBlueValue">0</span>
           </div>

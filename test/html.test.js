@@ -107,3 +107,13 @@ test('index.html の属性と地の文に、辞書を通らない日本語を残
   assert.ok(/aria-label="比較スライダー" data-i18n-attr="aria-label:env.sliderLabel"/.test(html), 'スライダーの aria-label を辞書から引く');
   assert.ok(/<span data-i18n-html="footer.repo">[^<]*（ <a [^>]+>ipusiron\/camoforge<\/a> ）<\/span>/.test(html), 'フッターの丸括弧ごと辞書から引く');
 });
+
+test('色の編集には名前のあるダイアログと、入力に対応したラベルがある', () => {
+  assert.match(html, /role="dialog" aria-modal="true" aria-labelledby="colorPickerTitle"/);
+  assert.match(html, /id="colorPickerTitle" data-i18n="modal.title"/);
+  for (const name of ['HexInput', 'RedSlider', 'GreenSlider', 'BlueSlider']) {
+    assert.ok(html.includes('for="color' + name + '"'));
+    assert.ok(html.includes('id="color' + name + '"'));
+  }
+  assert.match(html, /id="colorPickerClose" [^>]*data-i18n-attr="aria-label:modal.cancel"/);
+});
